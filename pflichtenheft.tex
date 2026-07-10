@@ -1,0 +1,95 @@
+\documentclass[a4paper,10pt]{scrartcl}
+\usepackage[german]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{pgf}
+\usepackage{pgfpages}
+\usepackage{eurosym}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage[siunitx,european]{circuitikz}
+%\usepackage{ulem}
+\usepackage{listings}
+\usepackage{svg}
+%
+\lstset{numbers=left, numberstyle=\tiny, stepnumber=2, numbersep=5pt}
+% \MyLogo{\includegraphics[height=1cm]{../../../../bilder/bwslogo_3.png}}
+  \usepackage[colorlinks=true,linkcolor=blue,filecolor=magenta,urlcolor=cyan]{hyperref}
+
+\author{Thomas Maul}
+
+% \titlegraphic{Für eigene Teile gilt: \includegraphics[height=1cm]{../../../../bilder/cc_by-nc_eu.png}}
+
+%opening
+\title{Quiz-Spiele -- Lastenheft}
+% \author{}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Das System stellt ein Programm-Paket für Quiz- und Geschicklichkeitsapiele bereit. Die Kommunikation erfolgt per WLAN oder Bluetooth. Die gesamte Kommunikation erfolgt verschlüsselt (TLS oder vergleichbar). \\ Der Login-Schlüssel wird auf dem Master (für den Master auf dem Server) angezeigt.
+\end{abstract}
+
+\section{Funktionale Anforderungen}
+\subsection{Übersicht}
+\begin{itemize}
+  \item Es gibt ein Programm als Server. Der Server stellt für Spieler, Master und Info-Wand je einen Zugang bereit.
+  \item Die Zugänge werden als Webseite oder per einheitlicher Datenschnittstelle in Text-Form (z. B. JSON oder ähnlich) ausgeführt.
+  \item Die Kommunikation erfolgt gesichert (verschlüsselt). Es wird eine aktuelle Verschlüsselung gemäß BSI-Empfehlung verwendet.
+  \item die Kommunikation mit einem Webbrowser erfolgt über offene Protokolle.
+  \item Die Struktur der Programme erfolgt nach dem Konzept Model-View-Controller
+  \item Verbindungen zwischen GUI und Code werden in der Regel als Observer in Qt mit connect ausgeführt.
+\end{itemize}
+
+\subsection{Server}
+\begin{itemize}
+  \item Der Server unterscheidet verschiedene Typen von Clients: Spieler, Master, Info-Wand und weitere Clients.
+  \item Jeder Client wird individuell angesprochen und im Server individuell behandelt (Datenablage, \dots ).
+  \item Der Server speichert alle Informationen auch persistent ab (als strukturierter Text).
+  \item Die Kommunikation mit den Clients erfolgt per strukturiertem Text (JSON oder ähnlich)
+  \item Der Server verwaltet eine beliebige Anzahl (systembedingte maximale Anzahl) von Clients.
+  \item Es wird mindestens ein Spieler bedient.
+  \item Es wird mindestens ein Master bedient.
+  \item Es wird mindestens eine Anzeige-Wand bedient.
+  \item Wenn mehrere Wände bedient werden, kann eine Wand eine Kopie der Haupt-Wand darstellen. Alternativ kann die Wand als eigenständige Anzeige ausgeführt werden.
+\end{itemize}
+
+\subsection{Spieler}
+\begin{itemize}
+  \item Ein Client für einen Spieler ist entweder ein Webbrowser (aktuelle Version in 2026+) oder ein Hardware-Handle.
+  \item Der Spieler zeigt die Informationen an. (Info zur Auswahl, Frage, eigene Antwort, richtige Antwort, ggf. Joker, Punkte).
+  \item Das Programm / Handle nimmt die Eingaben entgegen (10er-Tastatur, Auswahl 1 aus 4)
+\end{itemize}
+
+\subsection{Hardware-Handle}
+\begin{itemize}
+  \item Ein Hardware-Handle kann für einen Spieler die Schnittstelle zum system darstellen.
+  \item Es beinhaltet eine 10er-Tastatur, 4 Tasten für Auswahl (A-D).
+  \item optional hat das Hardware-Handle einen Sensor für Lage (gyroskopisch) und/oder Bewegung.
+\end{itemize}
+
+\subsection{Master}
+\begin{itemize}
+  \item Der Master wählt das Spiel aus, beginnt das Spiel und beendet das Spiel.
+  \item Er startet eine Spielrunde und beendet die Spielrunge. Anschließend vergibt der Master die Punkte. Er kann nachträglich die Punkte verändern.
+\end{itemize}
+
+\subsection{Info-Wand}
+\begin{itemize}
+  \item Die Info-Wand zeigt die angebotenen Spiele an.
+  \item Im Spiel zeigt die Info-Wand allgemeine Informationen zum aktuellen Spielstand an (Frage mit möglichen Antworten, Antworten der Spieler, richtige Antwort, Punkte der Spieler)
+\end{itemize}
+
+\section{Nicht funktionale Anforderungen}
+\begin{itemize}
+  \item Das System bestehend aus Platinen-Layout, Software-Schnittstellen, Programmcode und anderen Teilen unterliegen der "`GPL v2 or later"'.
+  \item Namen im Programm (z. B. von Klassen, Attributen, Variablen) sollen in englisch benannt werden.
+  \item Es wird camelCaseSchreibweise verwendet.
+  \item der Quelltext wird zeitnah im Doxygen-Stil dokumentiert. Die Dokumentation erfolgt in der CPP-Datei vor/oberhalb der Methode. Eine Dokumentation von Attributen und Variablen erfolgt nur in Ausnahmefällen.
+\end{itemize}
+Für Repository:
+\\
+git remote add <Name> <URL>
+\end{document}
