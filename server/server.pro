@@ -9,13 +9,19 @@ CONFIG += c++17
 SOURCES += \
     View1.cpp \
     controller.cpp \
+    gamemaster.cpp \
     main.cpp \
-    modeldata.cpp
+    modeldata.cpp \
+    netclient.cpp \
+    netserver.cpp
 
 HEADERS += \
     View1.h \
     controller.h \
-    modeldata.h
+    gamemaster.h \
+    modeldata.h \
+    netclient.h \
+    netserver.h
 
 FORMS += \
     View1.ui

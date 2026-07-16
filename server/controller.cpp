@@ -2,7 +2,7 @@
 
 Controller::Controller(QObject *parent) : QObject(parent) {
 
-    tcpServer = make_unique<QTcpServer>(this);
+    tcpServer = new QTcpServer(this);
     tcpServerListening = false;
 }
 
@@ -27,8 +27,10 @@ bool Controller::tcpServerIsListening()
  */
 void Controller::startTcpServer(ushort portNr)
 {
-    if(!tcpServer->isListening())
+    if(!tcpServer->isListening()){
         tcpServer->listen(QHostAddress::Any, portNr);
+        connect(tcpServer, &QTcpServer::newConnection, this, &Controller::newConnection);
+    }
 
     tcpServerListening = tcpServer->isListening();
 }
@@ -45,4 +47,13 @@ void Controller::closeTcpServer()
         tcpServer->close();
 
     tcpServerListening = tcpServer->isListening();
+}
+
+void Controller::newConnection()
+{
+    QTcpSocket* tempSocket = nullptr;
+
+
+
+
 }

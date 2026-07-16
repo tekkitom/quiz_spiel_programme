@@ -3,7 +3,8 @@
 
 #include <QObject>
 #include <QTcpServer>
-#include <memory>
+#include <vector>
+#include "gamemaster.h"
 
 using namespace std;
 
@@ -19,8 +20,15 @@ public slots:
     void closeTcpServer();
 private:
 
-    unique_ptr<QTcpServer> tcpServer;
+    QTcpServer* tcpServer;
     bool tcpServerListening;
+
+    vector<unique_ptr<GameMaster>> gameMasterVector;
+
+private slots:
+    void newConnection();
+
+
 };
 
 #endif // CONTROLLER_H
