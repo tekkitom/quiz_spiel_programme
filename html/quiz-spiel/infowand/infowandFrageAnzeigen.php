@@ -1,9 +1,5 @@
 <?php
-$host = 'localhost';
-$dbname = 'spieleServer1';
-$username = 'root2';
-$password = 'my-new-password';
-$charset = 'utf8mb4';
+require_once '../dbCredentials.php';
 
 $dsn = "mysql:host=$host;dbname=$dbname;charset=$charset";
 try {
